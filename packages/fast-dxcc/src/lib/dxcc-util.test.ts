@@ -168,3 +168,21 @@ describe('dxccEntities', () => {
 		expect(entity?.cqz).toBe(15);
 	});
 });
+
+describe('utcOffset', () => {
+	test.each([
+		['S52KJ', 1, -1],
+		['W1AW', -5, 5],
+		['VU2ABC', 5.5, -5.5],
+		['RI1ANC', 0, 0] // Antarctica
+	])('%s', (callsign, utcOffset, timez) => {
+		const { entity } = findDxcc(callsign)!;
+		expect(entity.utcOffset).toBe(utcOffset);
+		expect(entity.timez).toBe(timez);
+		expect(dxccEntities.get(entity.id)?.utcOffset).toBe(utcOffset);
+	});
+
+	test('zero is not negative', () => {
+		expect(Object.is(findDxcc('RI1ANC')!.entity.utcOffset, -0)).toBe(false);
+	});
+});

@@ -11,12 +11,24 @@ export function fullBuildTrie(prefixes: [string, number][]): TrieNode {
 	return root;
 }
 
+/**
+ * Overrides as written in CTY files, e.g. `(5)[8]<42.5/71.5>`.
+ *
+ * CTY longitudes are positive west, they're flipped to positive east to match the
+ * entity coordinates. The time offset is kept as is, like the entity `timez`.
+ */
+export function parseCtyOverrides(raw: string): DxccOverrides {
+	const overrides = DxccOverrides.fromString(raw);
+	if (overrides.long !== undefined) overrides.long = -overrides.long;
+	return overrides;
+}
+
 export function buildTrie(prefixes: [string, number][]): TrieNode {
 	const root = new TrieNode();
 	for (const [callRaw, entity] of prefixes) {
 		const [, call, overridesRaw] = callRaw.match(/^=?([A-Z\d/]+)(.*)$/)!;
 		const isExact = callRaw.startsWith('=');
-		const overrides = DxccOverrides.fromString(overridesRaw);
+		const overrides = parseCtyOverrides(overridesRaw);
 		root.insert(call, entity, isExact, overrides);
 	}
 
@@ -95,7 +107,7 @@ export function validateTrie(root: TrieNode, prefixes: [string, number][]): void
 			console.log('Failed to find', call, entity);
 			console.log('Found', node?.entityId);
 		}
-		const overrides = DxccOverrides.fromString(overridesRaw);
+		const overrides = parseCtyOverrides(overridesRaw);
 		if (!overrides.isSubsetOf(node?.dxccOverrides)) {
 			console.log('Overrides do not match', call, overridesRaw);
 			console.log('Found', node?.dxccOverrides.toString());
