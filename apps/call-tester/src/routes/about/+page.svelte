@@ -2,11 +2,9 @@
 	import Mail from './mail.svelte';
 </script>
 
-<div class="mx-auto mb-6 text-blue-300">
-	<a href="/">&lt; Home</a>
-</div>
-
-<div class="prose prose-invert mx-auto max-w-none">
+<article
+	class="prose prose-zinc prose-invert mx-auto max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-h1:text-4xl prose-p:text-zinc-300 prose-a:font-normal prose-a:text-cyan-300 prose-a:decoration-cyan-300/30 prose-a:underline-offset-4 hover:prose-a:decoration-cyan-300"
+>
 	<h1>About <i>Callsign Checker</i></h1>
 
 	<p>
@@ -78,12 +76,4 @@
 	<p>
 		If you have any questions or suggestions, feel free to contact me at <Mail />.
 	</p>
-</div>
-
-<style lang="postcss">
-	h1,
-	h2,
-	h3 {
-		@apply font-medium;
-	}
-</style>
+</article>

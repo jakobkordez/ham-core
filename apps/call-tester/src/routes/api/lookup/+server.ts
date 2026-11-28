@@ -1,6 +1,6 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { findDxcc, type DxccEntity } from '@ham-core/fast-dxcc';
+import { findCallsignDxcc, type DxccEntity } from '@ham-core/fast-dxcc';
 
 export const POST: RequestHandler = async ({ request }) => {
 	let req;
@@ -16,7 +16,7 @@ export const POST: RequestHandler = async ({ request }) => {
 
 	req.forEach((item, i) => {
 		if (typeof item !== 'string') error(400, 'Invalid request body item at index ' + i);
-		res.push(findDxcc(item)?.entity || null);
+		res.push(findCallsignDxcc(item));
 	});
 
 	return json(res);

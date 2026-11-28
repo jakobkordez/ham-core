@@ -2,12 +2,13 @@
 	import CallsignChecker from '../components/callsign-checker.svelte';
 </script>
 
-<div class="mb-8 text-center">
-	<h1 class="text-5xl font-light">Callsign Checker</h1>
-
-	<div class="mx-auto mt-2">
-		<a href="/about" class="text-blue-300">About</a>
-	</div>
-</div>
+<section class="mb-10 text-center">
+	<h1 class="text-balance text-4xl font-semibold tracking-tight text-zinc-50 sm:text-5xl">
+		Decode any callsign
+	</h1>
+	<p class="mx-auto mt-3 max-w-md text-pretty text-zinc-400">
+		Find the country, DXCC entity, CQ &amp; ITU zones and local time of any amateur radio callsign.
+	</p>
+</section>
 
 <CallsignChecker />
