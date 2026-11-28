@@ -4,7 +4,7 @@
 	import Success from '$lib/components/success.svelte';
 	import { getLogbookContext } from '$lib/states/logbook-state.svelte';
 	import { getQsos, supabase, type IQso } from '$lib/supabase';
-	import { dxccEntities, findDxcc } from '@ham-core/fast-dxcc';
+	import { dxccEntities, findCallsignDxcc } from '@ham-core/fast-dxcc';
 
 	const logbook = getLogbookContext();
 
@@ -26,7 +26,7 @@
 					}
 				}
 
-				const dxcc = findDxcc(qso.call)?.entity.id;
+				const dxcc = findCallsignDxcc(qso.call)?.id;
 				if (!dxcc) continue;
 				if (!missingDxcc.has(dxcc)) missingDxcc.set(dxcc, []);
 				missingDxcc.get(dxcc)!.push(qso);

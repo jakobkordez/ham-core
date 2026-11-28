@@ -1,5 +1,5 @@
 import type { ILog } from '$lib/supabase';
-import { dxccEntities, findDxcc } from '@ham-core/fast-dxcc';
+import { dxccEntities, findCallsignDxcc } from '@ham-core/fast-dxcc';
 
 interface Field<T> {
 	value: T;
@@ -40,7 +40,7 @@ export function createLogbookFields(initialValue: ILog | undefined) {
 			fields.call = { value, isPure: false };
 
 			if (fields.dxcc.isPure) {
-				const d = findDxcc(value)?.entity;
+				const d = findCallsignDxcc(value);
 				fields.dxcc.value = d?.id ?? 0;
 
 				if (fields.cqz.isPure && d?.cqz) {
@@ -113,7 +113,7 @@ function getDxccIdFromLog(log: ILog | undefined) {
 		dxccs = dxccs.filter((d) => d.name === log.country);
 		dxccId = dxccs.length == 1 ? dxccs[0].id : undefined;
 	}
-	if (!dxccId) dxccId = findDxcc(log.call)?.entity.id;
+	if (!dxccId) dxccId = findCallsignDxcc(log.call)?.id;
 
 	return dxccId ?? 0;
 }

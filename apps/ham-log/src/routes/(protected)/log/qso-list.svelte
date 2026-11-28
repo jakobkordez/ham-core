@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import { getLogbookContext } from '$lib/states/logbook-state.svelte';
 	import type { IQso } from '$lib/supabase';
-	import { dxccEntities, findDxcc } from '@ham-core/fast-dxcc';
+	import { dxccEntities, findCallsignDxcc } from '@ham-core/fast-dxcc';
 	import { getSelectedQsosContext } from '$lib/states/selected-state.svelte';
 	import Loading from '$lib/components/loading.svelte';
 	import Error from '$lib/components/error.svelte';
@@ -33,7 +33,7 @@
 			const dxccs = [...dxccEntities.values()].filter((d) => d.dxcc === qso.dxcc);
 			if (dxccs.length === 1) return dxccs[0].name;
 		}
-		return findDxcc(qso.call)?.entity.name ?? '';
+		return findCallsignDxcc(qso.call)?.name ?? '';
 	}
 </script>
 

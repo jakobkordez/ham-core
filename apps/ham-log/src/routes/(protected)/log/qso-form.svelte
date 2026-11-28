@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { dxccEntities, findDxcc, type DxccEntity } from '@ham-core/fast-dxcc';
+	import { dxccEntities, findCallsignDxcc, type DxccEntity } from '@ham-core/fast-dxcc';
 	import { advancedCallsignRe } from '$lib/callsign';
 	import { callsignInput, gridsquareInput } from '$lib/helpers/input-helpers';
 	import TimeInput from '$lib/components/inputs/time-input.svelte';
@@ -113,7 +113,7 @@
 	const isTimeValid = $derived(time.length === 4 && +time.slice(0, 2) < 24 && +time.slice(2) < 60);
 	let dxcc = $state<DxccEntity>();
 	$effect(() => {
-		dxcc = findDxcc(callsign)?.entity;
+		dxcc = findCallsignDxcc(callsign) ?? undefined;
 	});
 	const isValidCall = $derived(!!callsign.match(advancedCallsignRe));
 	const gridsquareValid = $derived(gridsquare.match(locatorRegex));

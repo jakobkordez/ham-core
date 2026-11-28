@@ -11,7 +11,7 @@
 	import { setWsjtContext } from '$lib/states/wsjt-state.svelte';
 	import { setSelectedQsosContext } from '$lib/states/selected-state.svelte';
 	import { WsjtQsoLogged } from '$lib/wsjt/wsjt-reader';
-	import { findDxcc } from '@ham-core/fast-dxcc';
+	import { findCallsignDxcc } from '@ham-core/fast-dxcc';
 	import { Band } from '$lib/models/band';
 	import SolarData from '$lib/components/solar-data.svelte';
 
@@ -24,7 +24,7 @@
 
 	wsjt.addListener((m) => {
 		if (!(m instanceof WsjtQsoLogged)) return;
-		const dxcc = findDxcc(m.dxCall)?.entity;
+		const dxcc = findCallsignDxcc(m.dxCall);
 		logbook.insert({
 			log_id: logbook.logId,
 			datetime: m.dateTimeOn.toISOString(),

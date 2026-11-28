@@ -3,7 +3,7 @@
 	import { getLogbookContext } from '$lib/states/logbook-state.svelte';
 	import { getLogsContext } from '$lib/states/logs-state.svelte';
 	import { locatorRegex } from '$lib/utils/locator-util';
-	import { dxccEntities, findDxcc } from '@ham-core/fast-dxcc';
+	import { dxccEntities, findCallsignDxcc } from '@ham-core/fast-dxcc';
 	import { createLogbookFields } from './logbook-fields.svelte';
 	import { supabase } from '$lib/supabase';
 
@@ -14,7 +14,7 @@
 
 	const f = createLogbookFields(mode === 'new' ? undefined : logbook.selectedLog);
 
-	const parsedDxcc = $derived(findDxcc(f.call)?.entity);
+	const parsedDxcc = $derived(findCallsignDxcc(f.call));
 	const dxccs = [...dxccEntities.values()].sort((a, b) => a.name.localeCompare(b.name));
 
 	const dxcc = $derived(dxccEntities.get(f.dxcc));
