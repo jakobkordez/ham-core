@@ -1,5 +1,12 @@
+import fs from 'fs';
+import path from 'path';
+import type { DxccStats } from '../src/lib/dxcc-stats';
 import { DxccEntity } from '../src/lib/dxcc-util';
+import { TrieNode } from '../src/lib/trie';
 import { fullBuildTrie, parseCsv, parseDat } from './parser-helper';
+
+/** Country files mark their release with an exact callsign like `=VER20261126` */
+const versionPattern = /^=VER(\d{4})(\d{2})(\d{2})\b/;
 
 export const parseCty = async (data: string, type: 'dat' | 'csv') => {
 	const entities: DxccEntity[] = [];
@@ -54,7 +61,31 @@ export const parseCty = async (data: string, type: 'dat' | 'csv') => {
 	}
 	console.log('Invalid callsigns:', invalid_calls.join(', '));
 
-	const root = fullBuildTrie([...prefixes.entries()]);
+	const { root, stats: buildStats } = fullBuildTrie([...prefixes.entries()]);
 
-	return { entities, root };
+	let version: string | null = null;
+	for (const prefix of prefixes.keys()) {
+		const match = prefix.match(versionPattern);
+		if (match) version = `${match[1]}-${match[2]}-${match[3]}`;
+	}
+	const stats: DxccStats = { version, ...buildStats };
+	console.log('Stats', stats);
+
+	return { entities, root, stats };
 };
+
+/** Writes the trie, the entities and the stats to the data directory */
+export function writeCtyData(
+	outDir: string,
+	{ entities, root, stats }: { entities: DxccEntity[]; root: TrieNode; stats: DxccStats }
+): void {
+	const write = (file: string, data: unknown) =>
+		fs.writeFileSync(path.join(outDir, file), JSON.stringify(data, null, '\t') + '\n');
+
+	write('dxcc-tree.json', root.encodeToString());
+	write(
+		'dxcc-entities.json',
+		[...entities].sort((a, b) => a.id - b.id)
+	);
+	write('dxcc-stats.json', stats);
+}

@@ -1,14 +1,24 @@
 import { DxccOverrides } from '../src/lib/dxcc-overrides';
+import type { DxccStats } from '../src/lib/dxcc-stats';
 import { TrieNode } from '../src/lib/trie';
 
-export function fullBuildTrie(prefixes: [string, number][]): TrieNode {
+export function fullBuildTrie(prefixes: [string, number][]): {
+	root: TrieNode;
+	stats: Omit<DxccStats, 'version'>;
+} {
 	const root = buildTrie(prefixes);
+	// Measured before optimizing, the finished trie can't tell how big it started
+	const stats = {
+		prefixes: prefixes.length,
+		rawNodes: root.getAllNodes().size,
+		rawSize: root.encodeToString().length
+	};
 	collapseNodes(root);
 	buildShortcuts(root);
 	mergeNodes(root);
 	minimizeIds(root);
 	validateTrie(root, prefixes);
-	return root;
+	return { root, stats };
 }
 
 /**

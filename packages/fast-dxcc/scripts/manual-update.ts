@@ -1,7 +1,7 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
-import { parseCty } from './cty-parser';
+import { parseCty, writeCtyData } from './cty-parser';
 
 const filePath = process.argv[2];
 if (!filePath) {
@@ -23,16 +23,5 @@ console.log('Outputting to', outDir);
 
 	const data = fs.readFileSync(filePath, 'utf8');
 
-	const { entities, root } = await parseCty(data, type);
-
-	// Output the trie
-	const out = root.encodeToString();
-	fs.writeFileSync(path.join(outDir, 'dxcc-tree.json'), JSON.stringify(out, null, '\t') + '\n');
-
-	// Output the entities
-	entities.sort((a, b) => a.id - b.id);
-	fs.writeFileSync(
-		path.join(outDir, 'dxcc-entities.json'),
-		JSON.stringify(entities, null, '\t') + '\n'
-	);
+	writeCtyData(outDir, await parseCty(data, type));
 })();

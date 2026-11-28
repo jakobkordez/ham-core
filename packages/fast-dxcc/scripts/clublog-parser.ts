@@ -34,7 +34,7 @@ console.log('Parsed', prefixes.length, 'prefixes');
 
 import { fullBuildTrie } from './parser-helper';
 
-const root = fullBuildTrie(prefixes);
+const { root } = fullBuildTrie(prefixes);
 
 // Output the trie
 const out = root.encodeToString();

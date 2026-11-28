@@ -26,3 +26,5 @@ Parsing can be done with the script [`clublog-parser.ts`](./scripts/clublog-pars
 3. Run `npm version minor` to update the version number.
 4. Run `pnpm build` to build the code.
 5. Publish the new version to npm with `npm publish`.
+
+The update scripts (`pnpm update-cty`, or [`manual-update.ts`](./scripts/manual-update.ts) for a local file) write three files to `src/data`: the optimized trie (`dxcc-tree.json`), the entities (`dxcc-entities.json`) and numbers about the country file and the unoptimized trie (`dxcc-stats.json`, exported as `dxccStats`).
