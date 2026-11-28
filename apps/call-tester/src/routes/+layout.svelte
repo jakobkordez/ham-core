@@ -9,20 +9,6 @@
 	const isAbout = $derived(page.url.pathname.startsWith('/about'));
 </script>
 
-<svelte:head>
-	<title>Callsign Checker</title>
-	<meta name="description" content="Check what country / DXCC entity a callsign belongs to" />
-	<meta name="keywords" content="callsign, ham radio, amateur radio, dxcc, country" />
-	<meta name="author" content="Jakob Kordež S52KJ" />
-	<meta property="og:url" content="https://cc.jkob.cc/" />
-	<meta property="og:type" content="website" />
-	<meta property="og:title" content="Callsign Checker" />
-	<meta
-		property="og:description"
-		content="Check what country / DXCC entity a callsign belongs to"
-	/>
-</svelte:head>
-
 <div class="relative isolate flex min-h-dvh flex-col overflow-x-clip">
 	<div aria-hidden="true" class="backdrop pointer-events-none absolute inset-x-0 top-0 -z-10"></div>
 

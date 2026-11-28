@@ -3,6 +3,8 @@
 	import { getTrieStats } from '$lib/trie-trace';
 	import Mail from './mail.svelte';
 	import TrieExplorer from '../../components/trie-explorer.svelte';
+	import Seo from '../../components/seo.svelte';
+	import { SITE_NAME } from '$lib/seo';
 
 	const trie = getTrieStats();
 	const numbers = new Intl.NumberFormat('en-US');
@@ -18,6 +20,13 @@
 			})
 		: null;
 </script>
+
+<Seo
+	title="About {SITE_NAME} – How the prefix trie works"
+	description="How {SITE_NAME} looks up DXCC entities: a prefix trie built from AD1C's BIG CTY country files, compressed into a radix tree and merged into a compact lookup structure you can explore."
+	path="/about/"
+	type="article"
+/>
 
 <article
 	class="prose prose-zinc prose-invert mx-auto max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-h1:text-4xl prose-p:text-zinc-300 prose-a:font-normal prose-a:text-cyan-300 prose-a:decoration-cyan-300/30 prose-a:underline-offset-4 hover:prose-a:decoration-cyan-300"
