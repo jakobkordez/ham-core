@@ -1,5 +1,22 @@
-<script>
+<script lang="ts">
+	import { dxccStats } from '@ham-core/fast-dxcc';
+	import { getTrieStats } from '$lib/trie-trace';
 	import Mail from './mail.svelte';
+	import TrieExplorer from '../../components/trie-explorer.svelte';
+
+	const trie = getTrieStats();
+	const numbers = new Intl.NumberFormat('en-US');
+	const megabytes = (size: number) => `${(size / 1e6).toFixed(2)}MB`;
+	const percentLess = (now: number, before: number) => Math.round((1 - now / before) * 100);
+
+	const version = dxccStats.version
+		? new Date(`${dxccStats.version}T00:00:00Z`).toLocaleDateString('en-GB', {
+				day: 'numeric',
+				month: 'long',
+				year: 'numeric',
+				timeZone: 'UTC'
+			})
+		: null;
 </script>
 
 <article
@@ -57,10 +74,17 @@
 	<h3>Resulting trie</h3>
 
 	<p>
-		Using the latest <a href="https://www.country-files.com/category/big-cty/">BIG CTY</a>
-		file (19 June 2024) that has 27.000 prefixes + exceptions and building the raw trie makes 78.000
-		nodes which written in the custom format is 1.2MB. With all the optimizations applied, the trie is
-		reduced to 5.700 nodes and a file size of 0.2MB.
+		This site uses the latest
+		<a href="https://www.country-files.com/category/big-cty/">BIG CTY</a>
+		file{#if version}&nbsp;({version}){/if}, which has {numbers.format(dxccStats.prefixes)} prefixes
+		and exceptions. Building the raw trie from it makes {numbers.format(dxccStats.rawNodes)} nodes, which
+		take {megabytes(dxccStats.rawSize)} in the custom format. With all the optimizations applied, the
+		trie is reduced to <strong>{numbers.format(trie.nodes)} nodes</strong>
+		({percentLess(trie.nodes, dxccStats.rawNodes)}% fewer) and
+		<strong>{megabytes(trie.size)}</strong> ({percentLess(trie.size, dxccStats.rawSize)}% smaller).
+		Its {numbers.format(trie.edges)} edges include {numbers.format(trie.shortcuts)} radix shortcuts,
+		and
+		{numbers.format(trie.sharedNodes)} nodes are shared by more than one parent after merging.
 	</p>
 
 	<h2><i>Traversing</i> the Trie</h2>
@@ -70,6 +94,17 @@
 		the callsign. This means that the lookup time is constant, no matter how many prefixes or exceptions
 		are in the trie.
 	</p>
+
+	<p>
+		Type a callsign below to watch a lookup walk the actual trie this site uses. Every node on the
+		way fans out to all of its edges, and the lookup follows the one matching the next character
+		until there is none left. The deepest node that stores an entity or zones wins. Hover an edge to
+		see where it leads, or click it to walk that way.
+	</p>
+
+	<div class="not-prose my-8">
+		<TrieExplorer />
+	</div>
 
 	<h2>Questions?</h2>
 
