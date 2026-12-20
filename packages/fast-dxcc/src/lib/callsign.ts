@@ -22,7 +22,10 @@ export interface ParsedCallsign {
 	exception: DxccResult | null;
 	/** The base callsign, e.g. `S52KJ` in `SV/S52KJ/P`. `null` for exceptions. */
 	base: string | null;
-	/** Prefix of the base callsign up to and including the last digit, e.g. `S52` in `S52KJ` */
+	/**
+	 * Prefix of the base callsign that matched its DXCC entity, e.g. `S5` in `S52KJ`.
+	 * The whole base callsign if it's listed as an exception. `null` if nothing matched.
+	 */
 	basePrefix: string | null;
 	/** Entity the base callsign is issued in */
 	home: DxccResult | null;
@@ -43,8 +46,6 @@ export interface ParsedCallsign {
 
 /** A complete callsign rather than just a prefix: ends with a digit followed by letters */
 const basePattern = /^[A-Z\d]+\d+[A-Z]+$/;
-/** Splits a callsign into its prefix (up to and including the last digit) and suffix */
-const prefixPattern = /^(.*\d)[A-Z]+$/;
 /** Longest prefix that can appear as a location suffix, e.g. `VK9X` in `S52KJ/VK9X` */
 const maxLocationLength = 4;
 
@@ -149,7 +150,7 @@ function parseStructured(parts: string[]): ParsedCallsign | null {
 		parts: parts.map((text, i) => ({ text, role: roles[i] })),
 		exception: null,
 		base,
-		basePrefix: base.match(prefixPattern)![1],
+		basePrefix: home ? base.slice(0, home.matchLength) : null,
 		home,
 		location,
 		locationDxcc,

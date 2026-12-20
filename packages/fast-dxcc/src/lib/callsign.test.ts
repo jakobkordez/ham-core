@@ -71,7 +71,7 @@ describe('parseCallsign', () => {
 	test('details', () => {
 		const parsed = parseCallsign('SV/S52KJ/P/MM')!;
 		expect(parsed.base).toBe('S52KJ');
-		expect(parsed.basePrefix).toBe('S52');
+		expect(parsed.basePrefix).toBe('S5');
 		expect(parsed.home?.entity.name).toBe('Slovenia');
 		expect(parsed.location).toBe('SV');
 		expect(parsed.locationDxcc?.entity.name).toBe('Greece');

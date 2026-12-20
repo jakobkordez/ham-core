@@ -5,7 +5,7 @@ export type SegmentKind =
 	| 'exact'
 	/** Location the station is operating from, e.g. `SV` in `SV/S52KJ` or `KH6` in `W1AW/KH6` */
 	| 'location'
-	/** Prefix of the base callsign, e.g. `S52` in `S52KJ` */
+	/** Prefix of the base callsign that matched its DXCC entity, e.g. `S5` in `S52KJ` */
 	| 'prefix'
 	/** Suffix after a slash, e.g. `P` in `S52KJ/P` */
 	| 'modifier'
@@ -127,12 +127,7 @@ function decodeIncomplete(callsign: string): DecodedCallsign {
 	const match = findDxcc(callsign);
 	if (!match) return emptyResult([{ text: callsign, kind: 'plain' }]);
 
-	let length = match.matchLength;
-	if (!callsign.includes('/')) {
-		// Highlight up to the last digit, like the prefix of a full callsign (S52 rather than S5)
-		const lastDigit = callsign.search(/\d[^\d]*$/);
-		length = Math.max(length, lastDigit + 1);
-	}
+	const length = match.matchLength;
 	const prefix = callsign.slice(0, length);
 
 	const segments: CallsignSegment[] = [];
